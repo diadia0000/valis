@@ -128,7 +128,9 @@ class NonRigidRegistrar(object):
         self.backward_dx = None
         self.backward_dy = None
 
-        if isinstance(params, dict):
+        # SimpleElastix warpers take a sitk.ParameterMap, which is not a dict
+        # (matched by name: not every SimpleITK build exports sitk.ParameterMap)
+        if isinstance(params, dict) or type(params).__name__ == "ParameterMap":
             if len(params) > 0:
                 self._params_provided = True
             else:
